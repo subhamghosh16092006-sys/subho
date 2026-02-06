@@ -1,0 +1,1147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rose Day for Bidita Mallick</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #e91e63;
+            --secondary-color: #ff4081;
+            --dark-pink: #c2185b;
+            --light-pink: #f8bbd9;
+            --white: #fff;
+            --light-gray: #f9f9f9;
+            --text-color: #333;
+            --shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--light-gray);
+            overflow-x: hidden;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><path fill="%23f8bbd9" opacity="0.2" d="M30,20 Q50,5 70,20 T90,40 Q85,60 70,75 T50,90 Q30,75 20,60 T10,40 Q15,20 30,20Z"/></svg>');
+        }
+
+        h1, h2, h3 {
+            font-family: 'Dancing Script', cursive;
+            font-weight: 700;
+            color: var(--dark-pink);
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Music Player Styles */
+        .music-player {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: var(--white);
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            margin: 20px auto 50px;
+            max-width: 850px;
+            position: relative;
+            overflow: hidden;
+            border: 3px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .music-player::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><path fill="%23ffffff" opacity="0.1" d="M50,20 Q70,10 80,30 T70,60 Q50,80 30,60 T20,30 Q30,10 50,20Z"/></svg>');
+            z-index: 1;
+        }
+
+        .player-content {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .song-info {
+            margin-bottom: 25px;
+        }
+
+        .song-title {
+            font-size: 2rem;
+            margin-bottom: 8px;
+            color: var(--white);
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .song-artist {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .player-controls {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            margin-bottom: 25px;
+        }
+
+        .control-btn {
+            background-color: var(--white);
+            color: var(--primary-color);
+            border: none;
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .control-btn:hover {
+            transform: scale(1.1);
+            background-color: var(--light-pink);
+        }
+
+        .play-btn {
+            width: 70px;
+            height: 70px;
+            font-size: 1.8rem;
+        }
+
+        .volume-control {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-top: 20px;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 12px 20px;
+            border-radius: 30px;
+        }
+
+        .volume-slider {
+            width: 180px;
+            height: 8px;
+            -webkit-appearance: none;
+            background: rgba(255, 255, 255, 0.4);
+            border-radius: 4px;
+            outline: none;
+        }
+
+        .volume-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: var(--white);
+            cursor: pointer;
+            border: 2px solid var(--primary-color);
+        }
+
+        .player-message {
+            font-style: italic;
+            margin-top: 20px;
+            opacity: 0.9;
+            font-size: 1.2rem;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 10px 20px;
+            border-radius: 10px;
+            max-width: 80%;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: var(--white);
+            padding: 70px 0 90px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+            clip-path: polygon(0 0, 100% 0, 100% 85%, 0 100%);
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .dedication-name {
+            font-size: 4.8rem;
+            color: var(--white);
+            margin: 25px 0 15px;
+            text-shadow: 3px 3px 8px rgba(0, 0, 0, 0.4);
+            animation: glow 2s infinite alternate;
+        }
+
+        @keyframes glow {
+            from {
+                text-shadow: 0 0 10px var(--white), 0 0 20px var(--white), 0 0 30px var(--secondary-color);
+            }
+            to {
+                text-shadow: 0 0 15px var(--white), 0 0 25px var(--secondary-color), 0 0 35px var(--secondary-color);
+            }
+        }
+
+        .header-content h1 {
+            font-size: 3.2rem;
+            margin-bottom: 15px;
+            color: var(--white);
+        }
+
+        .header-content p {
+            font-size: 1.4rem;
+            max-width: 850px;
+            margin: 0 auto 35px;
+            opacity: 0.95;
+        }
+
+        .rose-animation {
+            position: absolute;
+            font-size: 2.2rem;
+            opacity: 0.4;
+            animation: fall linear infinite;
+            z-index: 1;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+            }
+        }
+
+        /* Personal Message Section */
+        .personal-message {
+            background-color: var(--white);
+            border-radius: 25px;
+            padding: 60px;
+            margin: -50px auto 70px;
+            box-shadow: var(--shadow);
+            position: relative;
+            z-index: 3;
+            max-width: 950px;
+            text-align: center;
+            border: 3px solid var(--light-pink);
+        }
+
+        .message-icon {
+            font-size: 3.5rem;
+            color: var(--primary-color);
+            margin-bottom: 25px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .personal-message h2 {
+            font-size: 3.2rem;
+            margin-bottom: 30px;
+            color: var(--dark-pink);
+        }
+
+        .message-content {
+            font-size: 1.4rem;
+            line-height: 1.9;
+            color: #555;
+            margin-bottom: 35px;
+            text-align: left;
+            padding: 0 25px;
+        }
+
+        .message-signature {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            text-align: right;
+            margin-top: 35px;
+            padding-right: 40px;
+        }
+
+        /* Rose Colors Section */
+        .section-title {
+            text-align: center;
+            font-size: 3.2rem;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            width: 120px;
+            height: 4px;
+            background-color: var(--primary-color);
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .rose-colors {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            gap: 35px;
+            margin-bottom: 70px;
+        }
+
+        .rose-card {
+            background: var(--white);
+            border-radius: 18px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .rose-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 8px;
+            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+        }
+
+        .rose-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 20px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .rose-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            transition: var(--transition);
+        }
+
+        .rose-card:hover .rose-icon {
+            transform: scale(1.2);
+        }
+
+        .rose-card h3 {
+            font-size: 2rem;
+            margin-bottom: 15px;
+        }
+
+        .rose-card p {
+            color: #666;
+            font-size: 1.1rem;
+        }
+
+        /* Virtual Rose Section */
+        .virtual-rose {
+            background-color: var(--white);
+            border-radius: 25px;
+            padding: 60px;
+            box-shadow: var(--shadow);
+            margin-bottom: 70px;
+            text-align: center;
+            border: 3px solid var(--light-pink);
+            position: relative;
+        }
+
+        .rose-display {
+            font-size: 12rem;
+            margin: 40px 0;
+            transition: var(--transition);
+            cursor: pointer;
+            text-shadow: 3px 3px 8px rgba(0,0,0,0.2);
+            animation: pulse 4s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .rose-display:hover {
+            transform: scale(1.15);
+        }
+
+        .rose-controls {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .rose-btn {
+            padding: 15px 30px;
+            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+            color: var(--white);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 600;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .rose-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+        }
+
+        .color-options {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin-top: 25px;
+            flex-wrap: wrap;
+        }
+
+        .color-option {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: var(--transition);
+            border: 3px solid transparent;
+            box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+        }
+
+        .color-option:hover {
+            transform: scale(1.3);
+        }
+
+        .color-option.active {
+            border-color: var(--text-color);
+            transform: scale(1.2);
+            box-shadow: 0 0 20px rgba(0,0,0,0.2);
+        }
+
+        .message-container {
+            margin-top: 50px;
+        }
+
+        #rose-message {
+            width: 100%;
+            max-width: 700px;
+            padding: 25px;
+            border: 3px solid var(--light-pink);
+            border-radius: 20px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.2rem;
+            resize: vertical;
+            margin-bottom: 25px;
+            transition: var(--transition);
+        }
+
+        #rose-message:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 15px rgba(233, 30, 99, 0.3);
+        }
+
+        /* Gallery Section */
+        .gallery {
+            background-color: var(--white);
+            border-radius: 25px;
+            padding: 60px;
+            box-shadow: var(--shadow);
+            margin-bottom: 70px;
+            text-align: center;
+            border: 3px solid var(--light-pink);
+        }
+
+        .gallery-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .gallery-item {
+            background: linear-gradient(145deg, #ffffff, #f0f0f0);
+            border-radius: 20px;
+            padding: 25px;
+            transition: var(--transition);
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 25px rgba(0,0,0,0.12);
+            border-color: var(--light-pink);
+        }
+
+        .gallery-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+        }
+
+        .gallery-item h3 {
+            font-size: 1.7rem;
+            margin-bottom: 15px;
+        }
+
+        .gallery-item p {
+            color: #666;
+            font-size: 1.05rem;
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, var(--dark-pink), #ad1457);
+            color: var(--white);
+            padding: 50px 0;
+            text-align: center;
+            clip-path: polygon(0 15%, 100% 0, 100% 100%, 0 100%);
+        }
+
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .footer-heart {
+            font-size: 3rem;
+            color: var(--light-pink);
+            margin: 25px 0;
+            animation: heartbeat 1.5s infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 30px;
+            margin: 25px 0;
+        }
+
+        .social-icons a {
+            color: var(--white);
+            font-size: 2rem;
+            transition: var(--transition);
+            background: rgba(255, 255, 255, 0.1);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .social-icons a:hover {
+            color: var(--light-pink);
+            transform: translateY(-8px);
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .copyright {
+            margin-top: 35px;
+            opacity: 0.8;
+            font-size: 1.1rem;
+            max-width: 800px;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 768px) {
+            .dedication-name {
+                font-size: 3.5rem;
+            }
+            
+            .header-content h1 {
+                font-size: 2.5rem;
+            }
+            
+            .section-title {
+                font-size: 2.8rem;
+            }
+            
+            .personal-message, .virtual-rose, .gallery {
+                padding: 40px;
+            }
+            
+            .rose-display {
+                font-size: 9rem;
+            }
+            
+            .rose-controls {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .rose-btn {
+                width: 90%;
+                justify-content: center;
+            }
+            
+            .message-content {
+                padding: 0;
+                font-size: 1.2rem;
+            }
+            
+            .player-controls {
+                gap: 20px;
+            }
+            
+            .control-btn {
+                width: 50px;
+                height: 50px;
+            }
+            
+            .play-btn {
+                width: 60px;
+                height: 60px;
+            }
+            
+            .song-title {
+                font-size: 1.7rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .dedication-name {
+                font-size: 2.8rem;
+            }
+            
+            .personal-message h2 {
+                font-size: 2.5rem;
+            }
+            
+            .message-signature {
+                font-size: 2rem;
+            }
+            
+            .rose-colors, .gallery-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .song-title {
+                font-size: 1.5rem;
+            }
+            
+            .music-player {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <!-- Animated roses in background -->
+        <div class="rose-animation" style="left: 10%; animation-duration: 15s;">🌹</div>
+        <div class="rose-animation" style="left: 20%; animation-duration: 18s;">🌹</div>
+        <div class="rose-animation" style="left: 40%; animation-duration: 12s;">🌹</div>
+        <div class="rose-animation" style="left: 60%; animation-duration: 20s;">🌹</div>
+        <div class="rose-animation" style="left: 80%; animation-duration: 16s;">🌹</div>
+        <div class="rose-animation" style="left: 90%; animation-duration: 14s;">🌹</div>
+        
+        <div class="container header-content">
+            <h1>A Rose Day Special Dedication</h1>
+            <div class="dedication-name">For Bidita Mallick</div>
+            <p>This Rose Day, every rose bloom celebrates your grace, every fragrance tells a story of your beauty.</p>
+            <p>A tribute to the wonderful person you are</p>
+        </div>
+    </header>
+
+    <!-- Music Player Section -->
+    <section class="container">
+        <div class="music-player">
+            <div class="player-content">
+                <div class="song-info">
+                    <h3 class="song-title">"Tum Ho Toh" - A Rose Day Melody</h3>
+                    <p class="song-artist">Vishal Mishra & Hansika Pareek | Dedicated to Bidita</p>
+                </div>
+                
+                <div class="player-controls">
+                    <button class="control-btn" id="prev-btn">
+                        <i class="fas fa-step-backward"></i>
+                    </button>
+                    
+                    <button class="control-btn play-btn" id="play-pause-btn">
+                        <i class="fas fa-play" id="play-icon"></i>
+                    </button>
+                    
+                    <button class="control-btn" id="next-btn">
+                        <i class="fas fa-step-forward"></i>
+                    </button>
+                </div>
+                
+                <div class="volume-control">
+                    <i class="fas fa-volume-up" style="color: white; font-size: 1.2rem;"></i>
+                    <input type="range" class="volume-slider" id="volume-slider" min="0" max="100" value="70">
+                    <span id="volume-percentage" style="font-weight: 600;">70%</span>
+                </div>
+                
+                <p class="player-message">"This beautiful song 'Tum Ho Toh' plays especially for you, Bidita. Just like the lyrics, when you're here, everything feels complete."</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Personal Message Section -->
+    <section class="container">
+        <div class="personal-message">
+            <div class="message-icon">💌</div>
+            <h2>My Dear Bidita,</h2>
+            <div class="message-content">
+                <p>On this beautiful Rose Day, I wanted to create something as special as you are. Like the most exquisite rose in a garden, you bring unparalleled beauty, elegance, and grace to everything around you.</p>
+                
+                <p>Your presence is like a rare blossom that brightens even the dullest moments. Just as roses have different meanings in their colors, you embody countless wonderful qualities that make you truly exceptional.</p>
+                
+                <p>Today, I celebrate you with all the roses in existence - crimson red for the passion you bring to life, soft pink for your gentle kindness, bright yellow for the joy you spread, and pure white for the sincerity in your heart.</p>
+                
+                <p>May this Rose Day fill your life with the same beauty and fragrance you bring to others. May every moment be as special as you are to everyone who knows you.</p>
+            </div>
+            <div class="message-signature">With admiration and affection,<br>Your Secret Admirer</div>
+        </div>
+    </section>
+
+    <!-- Rose Colors Section -->
+    <section class="container">
+        <h2 class="section-title">Roses for Bidita</h2>
+        <div class="rose-colors">
+            <div class="rose-card">
+                <div class="rose-icon" style="color: #e91e63;">🌹</div>
+                <h3>Red Roses</h3>
+                <p>Symbolizing the deep admiration and respect I have for you. You inspire with your strength and passion.</p>
+            </div>
+            
+            <div class="rose-card">
+                <div class="rose-icon" style="color: #ffeb3b;">🌹</div>
+                <h3>Yellow Roses</h3>
+                <p>Representing the sunshine and happiness you bring to every life you touch. Your smile lights up rooms.</p>
+            </div>
+            
+            <div class="rose-card">
+                <div class="rose-icon" style="color: #ff80ab;">🌹</div>
+                <h3>Pink Roses</h3>
+                <p>For your gentle grace, elegance, and the admiration you so rightly deserve. You carry yourself with such poise.</p>
+            </div>
+            
+            <div class="rose-card">
+                <div class="rose-icon" style="color: #ffffff; text-shadow: 1px 1px 2px #ccc;">🌹</div>
+                <h3>White Roses</h3>
+                <p>For the purity, innocence and new beginnings you represent. Your heart is genuine and true.</p>
+            </div>
+            
+            <div class="rose-card">
+                <div class="rose-icon" style="color: #9c27b0;">🌹</div>
+                <h3>Purple Roses</h3>
+                <p>For the enchantment and majesty you carry so effortlessly. You have a truly regal presence.</p>
+            </div>
+            
+            <div class="rose-card">
+                <div class="rose-icon" style="color: #ff9800;">🌹</div>
+                <h3>Orange Roses</h3>
+                <p>For the enthusiasm, desire and fascination you inspire. You approach life with such wonderful energy.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Virtual Rose Section -->
+    <section class="container">
+        <h2 class="section-title">A Virtual Rose for Bidita</h2>
+        <div class="virtual-rose">
+            <p>Create a special rose just for Bidita, choose her favorite color, and send it with a heartfelt message!</p>
+            
+            <div class="rose-display" id="virtual-rose">🌹</div>
+            
+            <div class="rose-controls">
+                <button class="rose-btn" id="animate-rose"><i class="fas fa-magic"></i> Animate Rose</button>
+                <button class="rose-btn" id="change-rose"><i class="fas fa-sync-alt"></i> Change Rose Style</button>
+                <button class="rose-btn" id="send-rose"><i class="fas fa-paper-plane"></i> Send to Bidita</button>
+            </div>
+            
+            <div class="color-options">
+                <div class="color-option active" style="background-color: #e91e63;" data-color="#e91e63" title="Red - Love & Passion"></div>
+                <div class="color-option" style="background-color: #ffeb3b;" data-color="#ffeb3b" title="Yellow - Friendship & Joy"></div>
+                <div class="color-option" style="background-color: #ff80ab;" data-color="#ff80ab" title="Pink - Grace & Admiration"></div>
+                <div class="color-option" style="background-color: #9c27b0;" data-color="#9c27b0" title="Purple - Enchantment"></div>
+                <div class="color-option" style="background-color: #4caf50;" data-color="#4caf50" title="Green - Growth & Harmony"></div>
+                <div class="color-option" style="background-color: #2196f3;" data-color="#2196f3" title="Blue - Mystery & Wonder"></div>
+            </div>
+            
+            <div class="message-container">
+                <textarea id="rose-message" rows="4" placeholder="Write your personal message for Bidita here...">Dear Bidita, on this beautiful Rose Day, I want you to know how truly special you are. Like the most exquisite rose that blooms with grace and beauty, you brighten every life you touch. Your presence makes everything more beautiful. Wishing you a day as wonderful as you are!</textarea>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="container">
+        <h2 class="section-title">The Beauty of Bidita</h2>
+        <div class="gallery">
+            <p>Just as every rose has its unique charm, Bidita possesses qualities that make her extraordinary</p>
+            
+            <div class="gallery-container">
+                <div class="gallery-item">
+                    <div class="gallery-icon" style="color: #e91e63;">😊</div>
+                    <h3>Radiant Smile</h3>
+                    <p>Her smile is like sunshine, capable of brightening even the cloudiest day with its warmth.</p>
+                </div>
+                
+                <div class="gallery-item">
+                    <div class="gallery-icon" style="color: #9c27b0;">💖</div>
+                    <h3>Kind Heart</h3>
+                    <p>She carries a heart full of compassion, always ready to help and support those around her.</p>
+                </div>
+                
+                <div class="gallery-item">
+                    <div class="gallery-icon" style="color: #2196f3;">🌟</div>
+                    <h3>Inspiring Presence</h3>
+                    <p>Her positive energy and inspiring presence uplift everyone fortunate enough to know her.</p>
+                </div>
+                
+                <div class="gallery-item">
+                    <div class="gallery-icon" style="color: #4caf50;">🌿</div>
+                    <h3>Inner Strength</h3>
+                    <p>Like a rose that withstands seasons, she possesses remarkable resilience and inner strength.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-content">
+            <h3 style="color: var(--white); font-size: 2.8rem;">Bidita Mallick</h3>
+            <p style="font-size: 1.3rem; margin-top: 15px;">A Special Rose Day Tribute</p>
+            
+            <div class="footer-heart">💝</div>
+            
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-whatsapp"></i></a>
+            </div>
+            
+            <p class="copyright">This Rose Day website is dedicated exclusively to Bidita Mallick.<br>"Tum Ho Toh" song integrated specially for you. © 2023 Rose Day Celebration. Created with heartfelt admiration.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Create falling roses in header
+            const header = document.querySelector('header');
+            for (let i = 0; i < 25; i++) {
+                const rose = document.createElement('div');
+                rose.classList.add('rose-animation');
+                rose.innerHTML = '🌹';
+                rose.style.left = Math.random() * 100 + 'vw';
+                rose.style.animationDuration = (Math.random() * 10 + 10) + 's';
+                rose.style.animationDelay = Math.random() * 5 + 's';
+                rose.style.fontSize = (Math.random() * 25 + 15) + 'px';
+                rose.style.opacity = Math.random() * 0.5 + 0.2;
+                header.appendChild(rose);
+            }
+            
+            // Music Player Functionality
+            const playPauseBtn = document.getElementById('play-pause-btn');
+            const playIcon = document.getElementById('play-icon');
+            const prevBtn = document.getElementById('prev-btn');
+            const nextBtn = document.getElementById('next-btn');
+            const volumeSlider = document.getElementById('volume-slider');
+            const volumePercentage = document.getElementById('volume-percentage');
+            
+            // Create audio element for the song
+            const audio = new Audio('https://www.youtube.com/embed/8SYPKQMW_2Q?si=Yw9pVGJvOnNYYkJj');
+            audio.volume = volumeSlider.value / 100;
+            audio.autoplay = true;
+            
+            // Update volume display
+            volumeSlider.addEventListener('input', function() {
+                const volume = this.value;
+                audio.volume = volume / 100;
+                volumePercentage.textContent = `${volume}%`;
+                
+                // Visual feedback
+                if (volume == 0) {
+                    document.querySelector('.fa-volume-up').className = 'fas fa-volume-mute';
+                } else if (volume < 50) {
+                    document.querySelector('.fa-volume-up').className = 'fas fa-volume-down';
+                } else {
+                    document.querySelector('.fa-volume-up').className = 'fas fa-volume-up';
+                }
+            });
+            
+            // Play/Pause functionality
+            let isPlaying = true;
+            
+            playPauseBtn.addEventListener('click', function() {
+                if (isPlaying) {
+                    audio.pause();
+                    playIcon.className = 'fas fa-play';
+                    showNotification("Music paused");
+                } else {
+                    audio.play();
+                    playIcon.className = 'fas fa-pause';
+                    showNotification("Playing 'Tum Ho Toh' for Bidita");
+                }
+                isPlaying = !isPlaying;
+            });
+            
+            // Previous button
+            prevBtn.addEventListener('click', function() {
+                audio.currentTime = Math.max(0, audio.currentTime - 10);
+                showNotification("Rewinded 10 seconds");
+            });
+            
+            // Next button
+            nextBtn.addEventListener('click', function() {
+                audio.currentTime = Math.min(audio.duration, audio.currentTime + 10);
+                showNotification("Fast-forwarded 10 seconds");
+            });
+            
+            // Show notification when song starts
+            setTimeout(() => {
+                showNotification("Playing 'Tum Ho Toh' for Bidita Mallick. Enjoy the music!", 'success');
+            }, 1000);
+            
+            // Virtual Rose Interactions
+            const virtualRose = document.getElementById('virtual-rose');
+            const animateRoseBtn = document.getElementById('animate-rose');
+            const changeRoseBtn = document.getElementById('change-rose');
+            const sendRoseBtn = document.getElementById('send-rose');
+            const colorOptions = document.querySelectorAll('.color-option');
+            const roseMessage = document.getElementById('rose-message');
+            
+            // Rose styles for changing
+            const roseStyles = ['🌹', '💐', '🌸', '🌺', '🌷', '🥀'];
+            const styleNames = ['Classic Rose', 'Rose Bouquet', 'Cherry Blossom', 'Hibiscus', 'Tulip', 'Wilted Rose (Vintage)'];
+            let currentRoseStyle = 0;
+            
+            // Color options
+            colorOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    colorOptions.forEach(opt => opt.classList.remove('active'));
+                    this.classList.add('active');
+                    const color = this.getAttribute('data-color');
+                    virtualRose.style.color = color;
+                    
+                    // Show color name as tooltip
+                    const colorName = this.getAttribute('title').split(' - ')[1];
+                    showNotification(`Selected: ${colorName} Rose for Bidita`);
+                });
+            });
+            
+            // Animate Rose Button
+            animateRoseBtn.addEventListener('click', function() {
+                virtualRose.style.transform = 'scale(1.4) rotate(25deg)';
+                setTimeout(() => {
+                    virtualRose.style.transform = 'scale(1.1) rotate(0deg)';
+                }, 500);
+                
+                // Create petal falling effect
+                createPetalEffect();
+                
+                showNotification("Rose animated with magical petals for Bidita!");
+            });
+            
+            // Change Rose Button
+            changeRoseBtn.addEventListener('click', function() {
+                currentRoseStyle = (currentRoseStyle + 1) % roseStyles.length;
+                virtualRose.textContent = roseStyles[currentRoseStyle];
+                showNotification(`Changed to: ${styleNames[currentRoseStyle]} for Bidita`);
+            });
+            
+            // Send Rose Button
+            sendRoseBtn.addEventListener('click', function() {
+                const message = roseMessage.value.trim();
+                const color = document.querySelector('.color-option.active').getAttribute('title').split(' - ')[1];
+                
+                if (message) {
+                    // Create a special sending animation
+                    sendRoseBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+                    sendRoseBtn.disabled = true;
+                    
+                    setTimeout(() => {
+                        showNotification(`Your ${color} rose has been sent to Bidita Mallick with your heartfelt message! 💝`, 'success');
+                        sendRoseBtn.innerHTML = '<i class="fas fa-paper-plane"></i> Send to Bidita';
+                        sendRoseBtn.disabled = false;
+                        
+                        // Create celebration effect
+                        createCelebrationEffect();
+                    }, 1500);
+                } else {
+                    showNotification('Please add a message to send with your rose!', 'error');
+                }
+            });
+            
+            // Function to create petal falling effect
+            function createPetalEffect() {
+                for (let i = 0; i < 20; i++) {
+                    const petal = document.createElement('div');
+                    petal.innerHTML = '🌸';
+                    petal.style.position = 'fixed';
+                    petal.style.left = Math.random() * 100 + 'vw';
+                    petal.style.top = '-50px';
+                    petal.style.fontSize = (Math.random() * 25 + 15) + 'px';
+                    petal.style.zIndex = '1000';
+                    petal.style.pointerEvents = 'none';
+                    petal.style.color = getRandomColor();
+                    document.body.appendChild(petal);
+                    
+                    // Animate petal falling
+                    const animation = petal.animate([
+                        { transform: 'translateY(0) rotate(0deg)', opacity: 1 },
+                        { transform: `translateY(${window.innerHeight}px) rotate(${Math.random() * 360}deg)`, opacity: 0 }
+                    ], {
+                        duration: Math.random() * 3000 + 2000,
+                        easing: 'cubic-bezier(0.215, 0.61, 0.355, 1)'
+                    });
+                    
+                    // Remove petal after animation
+                    animation.onfinish = () => petal.remove();
+                }
+            }
+            
+            // Function to create celebration effect
+            function createCelebrationEffect() {
+                for (let i = 0; i < 25; i++) {
+                    const heart = document.createElement('div');
+                    heart.innerHTML = '💖';
+                    heart.style.position = 'fixed';
+                    heart.style.left = Math.random() * 100 + 'vw';
+                    heart.style.top = Math.random() * 100 + 'vh';
+                    heart.style.fontSize = (Math.random() * 30 + 20) + 'px';
+                    heart.style.zIndex = '1000';
+                    heart.style.pointerEvents = 'none';
+                    document.body.appendChild(heart);
+                    
+                    // Animate heart floating
+                    const animation = heart.animate([
+                        { transform: 'translateY(0) scale(1)', opacity: 1 },
+                        { transform: 'translateY(-150px) scale(1.8)', opacity: 0 }
+                    ], {
+                        duration: Math.random() * 1500 + 1000,
+                        easing: 'ease-out'
+                    });
+                    
+                    // Remove heart after animation
+                    animation.onfinish = () => heart.remove();
+                }
+            }
+            
+            // Function to show notifications
+            function showNotification(message, type = 'info') {
+                const notification = document.createElement('div');
+                notification.textContent = message;
+                notification.style.cssText = `
+                    position: fixed;
+                    top: 20px;
+                    right: 20px;
+                    background-color: ${type === 'error' ? '#f44336' : type === 'success' ? '#4CAF50' : '#2196F3'};
+                    color: white;
+                    padding: 15px 25px;
+                    border-radius: 10px;
+                    z-index: 10000;
+                    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+                    font-weight: 500;
+                    transform: translateX(100%);
+                    opacity: 0;
+                    transition: transform 0.3s, opacity 0.3s;
+                    max-width: 400px;
+                `;
+                document.body.appendChild(notification);
+                
+                // Animate in
+                setTimeout(() => {
+                    notification.style.transform = 'translateX(0)';
+                    notification.style.opacity = '1';
+                }, 10);
+                
+                // Remove after 3 seconds
+                setTimeout(() => {
+                    notification.style.transform = 'translateX(100%)';
+                    notification.style.opacity = '0';
+                    setTimeout(() => notification.remove(), 300);
+                }, 3000);
+            }
+            
+            // Add click effect to rose cards
+            document.querySelectorAll('.rose-card').forEach(card => {
+                card.addEventListener('click', function() {
+                    const roseColor = this.querySelector('h3').textContent;
+                    showNotification(`Selected ${roseColor} for Bidita!`);
+                    
+                    // Add a subtle animation
+                    this.style.transform = 'scale(0.95)';
+                    setTimeout(() => {
+                        this.style.transform = '';
+                    }, 200);
+                });
+            });
+            
+            // Add click effect to gallery items
+            document.querySelectorAll('.gallery-item').forEach(item => {
+                item.addEventListener('click', function() {
+                    const quality = this.querySelector('h3').textContent;
+                    showNotification(`"${quality}" - One of Bidita's wonderful qualities!`);
+                });
+            });
+            
+            // Add auto-typing effect to the message textarea
+            let messageIndex = 0;
+            const fullMessage = "Dear Bidita, on this beautiful Rose Day, I want you to know how truly special you are. Like the most exquisite rose that blooms with grace and beauty, you brighten every life you touch. Your presence makes everything more beautiful. Wishing you a day as wonderful as you are!";
+            
+            function typeMessage() {
+                if (messageIndex < fullMessage.length) {
+                    roseMessage.value = fullMessage.substring(0, messageIndex + 1);
+                    messageIndex++;
+                    setTimeout(typeMessage, 30);
+                }
+            }
+            
+            // Start typing after a short delay
+            setTimeout(typeMessage, 1500);
+            
+            // Helper function to get random color
+            function getRandomColor() {
+                const colors = ['#e91e63', '#ffeb3b', '#ff80ab', '#9c27b0', '#4caf50', '#2196f3', '#ff9800'];
+                return colors[Math.floor(Math.random() * colors.length)];
+            }
+            
+            // Add background music visualizer effect
+            const musicPlayer = document.querySelector('.music-player');
+            audio.addEventListener('play', function() {
+                musicPlayer.style.boxShadow = '0 0 30px rgba(233, 30, 99, 0.5)';
+            });
+            
+            audio.addEventListener('pause', function() {
+                musicPlayer.style.boxShadow = 'var(--shadow)';
+            });
+        });
+    </script>
+</body>
+</html>
